@@ -553,8 +553,23 @@ function finishOrder() {
     message += `• ${p.name} - تعداد: ${p.qty}\n`;
   });
   message += "\nلطفاً برای تکمیل سفارش راهنمایی بفرمایید.";
-  const url="https://t.me/share/url?url=&text="+encodeURIComponent(message+"\n\nارسال به: @"+TELEGRAM_USERNAME);
-  window.location.href=url;
+  // سفارش را در کلیپ‌بورد کپی کن و مستقیم گفت‌وگوی مدیر را باز کن
+  const copyArea=document.createElement("textarea");
+  copyArea.value=message;
+  copyArea.setAttribute("readonly","");
+  copyArea.style.position="fixed";
+  copyArea.style.opacity="0";
+  document.body.appendChild(copyArea);
+  copyArea.select();
+  copyArea.setSelectionRange(0, copyArea.value.length);
+  let copied=false;
+  try { copied=document.execCommand("copy"); } catch(e) {}
+  document.body.removeChild(copyArea);
+
+  if(!copied && navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(message).catch(()=>{});
+  }
+  window.location.href="https://t.me/"+TELEGRAM_USERNAME;
 }
 
 let toastTimer;
