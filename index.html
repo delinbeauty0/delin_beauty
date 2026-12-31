@@ -405,7 +405,7 @@ footer a {color:#ff9ac2}
     <section class="cart-section" id="cart">
       <h2>سبد خرید شما (<span id="cartCount">0</span>)</h2>
       <div id="cartItems"><div class="empty">سبد خرید شما خالی است.</div></div>
-      <button class="finish-btn" onclick="finishOrder()">نهایی کردن سفارش در واتساپ</button>
+      <button class="finish-btn" onclick="finishOrder()">ارسال سفارش در تلگرام</button>
     </section>
   </div>
 </main>
@@ -416,7 +416,7 @@ footer a {color:#ff9ac2}
     <strong>مجموعه آرایشی دلین</strong>
     <p>سقز | پلاک B25</p>
     <p>آدرس: به‌زودی تکمیل می‌شود</p>
-    <p>تلفن و واتساپ: به‌زودی تکمیل می‌شود</p>
+    <p>ثبت سفارش و پشتیبانی تلگرام: <a href="https://t.me/Arsham_598" target="_blank" rel="noopener">@Arsham_598</a></p>
     <p>مشاوره اختصاصی و معرفی محصولات</p>
     <p>تمامی حقوق متعلق به مجموعه آرایشی دلین است.</p>
   </div>
@@ -430,9 +430,8 @@ footer a {color:#ff9ac2}
 <div id="toast">محصول به سبد خرید اضافه شد</div>
 
 <script>
-// بعداً شماره واتساپ مجموعه را اینجا وارد می‌کنیم.
-// فرمت: کد کشور + شماره، بدون + و بدون صفر اول
-const WHATSAPP_NUMBER = "";
+// آیدی تلگرام مجموعه برای دریافت سفارش‌ها
+const TELEGRAM_USERNAME = "Arsham_598";
 
 // محصولات نمونه هستند؛ نام و قیمت واقعی را بعداً جایگزین کن
 const products = [
@@ -544,8 +543,8 @@ function finishOrder() {
     showToast("ابتدا محصولی به سبد خرید اضافه کنید");
     return;
   }
-  if(!WHATSAPP_NUMBER) {
-    alert("شماره واتساپ مجموعه هنوز تنظیم نشده است. بعداً شماره را در کد وارد می‌کنیم.");
+  if(!TELEGRAM_USERNAME) {
+    alert("آیدی تلگرام مجموعه هنوز تنظیم نشده است.");
     return;
   }
 
@@ -554,7 +553,7 @@ function finishOrder() {
     message += `• ${p.name} - تعداد: ${p.qty}\n`;
   });
   message += "\nلطفاً برای تکمیل سفارش راهنمایی بفرمایید.";
-  const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
+  const url="https://t.me/"+TELEGRAM_USERNAME+"?text="+encodeURIComponent(message);
   window.open(url,"_blank");
 }
 
