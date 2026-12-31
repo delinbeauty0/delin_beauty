@@ -569,7 +569,7 @@ function finishOrder() {
   if(!copied && navigator.clipboard && window.isSecureContext) {
     navigator.clipboard.writeText(message).catch(()=>{});
   }
-  window.location.href="https://t.me/"+TELEGRAM_USERNAME;
+  window.location.href="tg://resolve?domain="+TELEGRAM_USERNAME;
 }
 
 let toastTimer;
