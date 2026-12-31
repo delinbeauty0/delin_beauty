@@ -553,13 +553,30 @@ function finishOrder() {
     message += `• ${p.name} - تعداد: ${p.qty}\n`;
   });
   message += "\nلطفاً برای تکمیل سفارش راهنمایی بفرمایید.";
-  navigator.clipboard.writeText(message).then(()=>{
-    alert("متن سفارش کپی شد. در تلگرام آن را جای‌گذاری و ارسال کنید.");
-    window.location.href="https://t.me/"+TELEGRAM_USERNAME;
-  }).catch(()=>{
-    prompt("متن سفارش را کپی کنید و در تلگرام بفرستید:",message);
-    window.location.href="https://t.me/"+TELEGRAM_USERNAME;
-  });
+  let copied=false;
+  try {
+    const field=document.createElement("textarea");
+    field.value=message;
+    field.setAttribute("readonly","");
+    field.style.position="fixed";
+    field.style.opacity="0";
+    document.body.appendChild(field);
+    field.select();
+    copied=document.execCommand("copy");
+    document.body.removeChild(field);
+  } catch(e) {}
+  if(copied) {
+    showToast("متن سفارش خودکار کپی شد");
+  } else if(navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(message).then(()=>{
+      showToast("متن سفارش خودکار کپی شد");
+    }).catch(()=>{
+      prompt("کپی خودکار در این مرورگر مجاز نبود؛ متن سفارش را کپی کنید:",message);
+    });
+  } else {
+    prompt("کپی خودکار در این مرورگر مجاز نبود؛ متن سفارش را کپی کنید:",message);
+  }
+  window.location.href="https://t.me/"+TELEGRAM_USERNAME;
 }
 
 let toastTimer;
