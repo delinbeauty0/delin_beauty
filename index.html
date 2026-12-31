@@ -553,8 +553,13 @@ function finishOrder() {
     message += `• ${p.name} - تعداد: ${p.qty}\n`;
   });
   message += "\nلطفاً برای تکمیل سفارش راهنمایی بفرمایید.";
-  const url="tg://resolve?domain="+TELEGRAM_USERNAME+"&text="+encodeURIComponent(message);
-  window.location.href=url;
+  navigator.clipboard.writeText(message).then(()=>{
+    alert("متن سفارش کپی شد. در تلگرام آن را جای‌گذاری و ارسال کنید.");
+    window.location.href="https://t.me/"+TELEGRAM_USERNAME;
+  }).catch(()=>{
+    prompt("متن سفارش را کپی کنید و در تلگرام بفرستید:",message);
+    window.location.href="https://t.me/"+TELEGRAM_USERNAME;
+  });
 }
 
 let toastTimer;
